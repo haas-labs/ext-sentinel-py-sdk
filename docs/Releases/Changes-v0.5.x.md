@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.90
+
+- EVM transaction model: records from trunk3 0.18, 0.20 and 0.21 parse the same way. trunk3 0.21 writes every optional field as `null` instead of leaving the key out; `block.total_difficulty: null` used to raise and stop the transactions consumer.
+- Fields the trunk declares optional now accept a missing key or `null`: block `total_difficulty`, `nonce`, `sha3_uncles`; tx `gas_price`, `root` (`receipt_root`), `status` (`receipt_status`). Same change on `chains/evm` `EVMBlock` / `EVMTransaction`.
+- `gas_price` and `status` can now be `None`: comparisons such as `status == 1` keep working, arithmetic on `gas_price` should check for `None`. PR #545.
+
 ## v0.5.89
 
 - Add `sentinel.utils.condition`: the Extractor's Condition syntax (comparisons, `%`, `++` / `--`, once, new max / min) parsed in one place, with `Threshold` for a series of values.
