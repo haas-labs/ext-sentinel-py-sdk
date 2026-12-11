@@ -12,15 +12,15 @@ class EVMBlock(BaseModel):
     number: int
     timestamp: int
     parent_hash: str
-    nonce: str
-    sha3_uncles: str
+    nonce: Optional[str] = None
+    sha3_uncles: Optional[str] = None
     logs_bloom: str
     transactions_root: str
     state_root: str
     receipts_root: str
     miner: str
     difficulty: int
-    total_difficulty: int
+    total_difficulty: Optional[int] = None
     size: int
     extra_data: str
     gas_limit: int
@@ -53,7 +53,7 @@ class EVMTransaction(BaseModel):
     to_address: Optional[str] = None
     value: int
     gas: int
-    gas_price: int
+    gas_price: Optional[int] = None
     gas_used: int = Field(validation_alias=AliasChoices("receipt_gas_used", "gas_used"))
     effective_gas_price: Optional[int] = Field(
         validation_alias=AliasChoices("receipt_effective_gas_price", "effective_gas_price"), default=None
@@ -67,8 +67,8 @@ class EVMTransaction(BaseModel):
     contract_address: Optional[str] = Field(
         validation_alias=AliasChoices("receipt_contract_address", "contract_address"), default=None
     )
-    root: Optional[str] = Field(validation_alias=AliasChoices("receipt_root", "root"))
-    status: int = Field(validation_alias=AliasChoices("receipt_status", "status"))
+    root: Optional[str] = Field(validation_alias=AliasChoices("receipt_root", "root"), default=None)
+    status: Optional[int] = Field(validation_alias=AliasChoices("receipt_status", "status"), default=None)
     transaction_type: Optional[int] = None
     logs: List[EVMLogEntry]
     attack_probablity: float = 0.0

@@ -14,8 +14,8 @@ class Block(BaseModel):
     number: int
     timestamp: int
     parent_hash: str
-    nonce: str
-    sha3_uncles: str
+    nonce: Optional[str] = None
+    sha3_uncles: Optional[str] = None
     logs_bloom: str
     transactions_root: str
     state_root: str
@@ -32,6 +32,9 @@ class Block(BaseModel):
 
     @field_validator("total_difficulty", mode="before")
     def validate_total_difficulty(cls, value):
+        # trunk3 0.21+ writes null for chains without total difficulty (post-merge); older trunks omit the key
+        if value is None:
+            return None
         return scientific_notation_to_int(value)
 
 
@@ -59,7 +62,7 @@ class Transaction(BaseModel):
     to_address: Optional[str] = None
     value: int
     gas: int
-    gas_price: int
+    gas_price: Optional[int] = None
     gas_used: int = Field(validation_alias=AliasChoices("receipt_gas_used", "gas_used"))
     effective_gas_price: Optional[int] = Field(
         validation_alias=AliasChoices("receipt_effective_gas_price", "effective_gas_price"), default=None
@@ -73,8 +76,8 @@ class Transaction(BaseModel):
     contract_address: Optional[str] = Field(
         validation_alias=AliasChoices("receipt_contract_address", "contract_address"), default=None
     )
-    root: Optional[str] = Field(validation_alias=AliasChoices("receipt_root", "root"))
-    status: int = Field(validation_alias=AliasChoices("receipt_status", "status"))
+    root: Optional[str] = Field(validation_alias=AliasChoices("receipt_root", "root"), default=None)
+    status: Optional[int] = Field(validation_alias=AliasChoices("receipt_status", "status"), default=None)
     transaction_type: Optional[int] = None
     logs: List[LogEntry]
     attack_probablity: float = 0.0
