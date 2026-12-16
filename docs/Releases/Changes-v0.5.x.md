@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.5.91
+
+- Dependencies: `aiohttp` 3.11.11 -> 3.14.4 and `cbor2` 5.6.5 -> 5.9.0, for 15 HIGH CVEs reported by Trivy in the detectors image. No API change; `/health` falls back to the socket address when a request has no `Host` header. PR #544.
+
 ## v0.5.90
 
 - EVM transaction model: records from trunk3 0.18, 0.20 and 0.21 parse the same way. trunk3 0.21 writes every optional field as `null` instead of leaving the key out; `block.total_difficulty: null` used to raise and stop the transactions consumer.
